@@ -1,0 +1,30 @@
+FlowOps — Execução local
+
+Pré-requisitos: Java 21, PostgreSQL em execução e banco flowops criado.
+Configure FLOWOPS_DB_PASSWORD no ambiente ou no arquivo local, se a senha
+do banco for diferente da configuração padrão.
+
+Na raiz de flowops-backend, execute uma vez:
+  powershell -ExecutionPolicy Bypass -File .\configurar-local.ps1
+
+O script cria application-local.properties com uma chave JWT aleatória.
+O arquivo está no .gitignore e não deve ser compartilhado ou commitado.
+Executar o script novamente preserva a configuração existente.
+
+Depois execute:
+  .\mvnw.cmd spring-boot:run
+
+No IntelliJ, execute FlowopsBackendApplication com Working directory
+apontando para a raiz de flowops-backend. O arquivo local será importado
+automaticamente, sem necessidade de um perfil específico.
+
+FLOWOPS_JWT_SECRET definido no ambiente tem prioridade sobre a chave
+do arquivo. Não há segredo padrão no código. Sem arquivo local e sem
+variável de ambiente, o Spring deve continuar recusando a inicialização.
+Após trocar a chave, encerre a sessão antiga no frontend e entre novamente.
+
+Backend: http://localhost:8080
+Frontend: na raiz de flowops-frontend, execute npm start (porta 4200).
+
+Produção: forneça FLOWOPS_JWT_SECRET por configuração externa da VM.
+Não copie o arquivo local de desenvolvimento para o servidor.
