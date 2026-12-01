@@ -127,7 +127,7 @@ class UsuarioServiceTest {
 
     @Test
     void rejeitaCpfDuplicadoAntesDeSalvar() {
-        CadastroUsuarioAdminRequest request = request(TipoAcessoUsuario.FUNCIONARIO, 10L, "Desenvolvedor", Set.of());
+        CadastroUsuarioAdminRequest request = request(TipoAcessoUsuario.COLABORADOR, 10L, "Desenvolvedor", Set.of());
         when(usuarioRepository.existsByCpf(request.cpf())).thenReturn(true);
 
         assertThatThrownBy(() -> service.cadastrarAdministrativamente(request))

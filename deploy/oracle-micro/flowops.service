@@ -1,0 +1,30 @@
+[Unit]
+Description=FlowOps API - VM Micro
+After=network.target postgresql.service
+Requires=postgresql.service
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=flowops
+Group=flowops
+WorkingDirectory=/opt/flowops
+EnvironmentFile=/etc/flowops/flowops.env
+ExecStart=/usr/bin/java -Xms64m -Xmx256m -Xss512k -XX:MaxMetaspaceSize=160m -XX:ReservedCodeCacheSize=48m -XX:MaxDirectMemorySize=32m -XX:+UseSerialGC -XX:ActiveProcessorCount=1 -XX:+ExitOnOutOfMemoryError -jar /opt/flowops/flowops.jar
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=30
+MemoryAccounting=true
+MemoryHigh=512M
+MemoryMax=640M
+MemorySwapMax=1G
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

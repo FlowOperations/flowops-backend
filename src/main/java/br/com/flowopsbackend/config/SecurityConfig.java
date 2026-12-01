@@ -42,16 +42,25 @@ public class SecurityConfig {
     @Value("${flowops.cors.allowed-origins}")
     private String allowedOrigins;
 
+    @Value("${flowops.api-docs.public:false}")
+    private boolean publicApiDocs;
+
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http
                 .csrf(csrf -> csrf.disable())
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/login", "/api/auth/cadastro").permitAll()
-                        .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").hasAuthority("ROLE_ADMIN_FLOWOPS")
-                        .anyRequest().authenticated())
+                .authorizeHttpRequests(auth -> {
+                    auth.requestMatchers("/api/auth/login", "/api/auth/cadastro").permitAll();
+                    String[] docs = {"/v3/api-docs/**", "/v3/api-docs.yaml", "/swagger-ui/**", "/swagger-ui.html"};
+                    if (publicApiDocs) {
+                        auth.requestMatchers(docs).permitAll();
+                    } else {
+                        auth.requestMatchers(docs).hasAuthority("ROLE_ADMIN_FLOWOPS");
+                    }
+                    auth.anyRequest().authenticated();
+                })
                 .oauth2ResourceServer(oauth2 -> oauth2
                         .jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthenticationConverter()))
                         .authenticationEntryPoint(authenticationEntryPoint)
