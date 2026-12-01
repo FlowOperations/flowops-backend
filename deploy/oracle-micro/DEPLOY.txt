@@ -1,0 +1,16 @@
+FlowOps - Oracle VM.Standard.E2.1.Micro / Ubuntu 24.04 x86 / 1 GB
+
+Arquitetura: JRE 21 + systemd + PostgreSQL 16 + Nginx, sem builds na VM.
+O perfil micro limita o pool JDBC e as threads e mantem a API no loopback.
+O servico Java usa heap maximo de 256 MB; isso NAO limita toda a JVM a 256 MB.
+O limite total do servico e 640 MB; o desempenho precisa ser medido na VM.
+
+O frontend usa /api relativo e dispensa um servidor Node em producao.
+O Nginx inicial escuta somente em 127.0.0.1:8081. Para acesso de teste:
+ssh -i C:\Users\djraf\.ssh\flowops-oracle-20261201.key -L 4200:127.0.0.1:8081 ubuntu@IP_DA_VM
+Abrir http://localhost:4200. O trafego ate a VM fica protegido pelo tunel SSH.
+Antes de publicar para outros usuarios, configurar dominio, HTTPS e regras 80/443.
+PostgreSQL e a API nao devem ter portas publicas abertas.
+
+Provisionamento e publicacao dependem da criacao da VM e da verificacao SSH.
+Nenhuma VM foi provisionada por estes arquivos locais.

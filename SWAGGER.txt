@@ -1,0 +1,33 @@
+FLOWOPS — DOCUMENTAÇÃO DA API
+
+Executar localmente com a documentação navegável:
+  .\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=dev"
+
+Interface: http://localhost:8080/swagger-ui.html
+OpenAPI JSON: http://localhost:8080/v3/api-docs
+OpenAPI YAML: http://localhost:8080/v3/api-docs.yaml
+
+O perfil dev permite abrir a documentação no navegador. As operações
+da API continuam protegidas por JWT e pelas regras de acesso existentes.
+
+Para testar uma operação protegida, faça POST /api/auth/login, copie
+o campo token da resposta e informe somente seu valor em Authorize.
+Login e cadastro público não exigem token.
+
+GRUPOS DOCUMENTADOS
+01 Autenticação — 2 operações
+02 Usuários — 5 operações
+03 Empresas — 5 operações
+04 Vínculos e acessos — 7 operações
+05 Projetos — 8 operações
+06 Tarefas — 7 operações
+07 Auditorias — 4 operações
+Total: 38 operações.
+
+Fora do perfil dev, a documentação permanece desativada por padrão.
+FLOWOPS_API_DOCS_ENABLED=true ativa os recursos de documentação.
+FLOWOPS_API_DOCS_PUBLIC permanece false por padrão: sem acesso público,
+a documentação exige token de administrador FlowOps.
+Não ative o perfil dev na implantação de produção.
+
+Referência da biblioteca: https://springdoc.org/v2/

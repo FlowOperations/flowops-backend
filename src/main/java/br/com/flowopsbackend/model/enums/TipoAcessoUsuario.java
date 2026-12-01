@@ -1,10 +1,21 @@
 package br.com.flowopsbackend.model.enums;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+
 public enum TipoAcessoUsuario {
     ADMIN_FLOWOPS,
-    GESTOR,
+    GESTOR_PROJETOS,
     COORDENADOR,
-    FUNCIONARIO;
+    COLABORADOR;
+
+    @JsonCreator
+    public static TipoAcessoUsuario fromValue(String value) {
+        return switch (value) {
+            case "GESTOR" -> GESTOR_PROJETOS;
+            case "FUNCIONARIO" -> COLABORADOR;
+            default -> valueOf(value);
+        };
+    }
 
     public PerfilSistema perfilSistema() {
         return this == ADMIN_FLOWOPS ? PerfilSistema.ADMIN_FLOWOPS : PerfilSistema.USUARIO;
@@ -13,9 +24,9 @@ public enum TipoAcessoUsuario {
     public PapelEmpresa papelEmpresa() {
         return switch (this) {
             case ADMIN_FLOWOPS -> null;
-            case GESTOR -> PapelEmpresa.GESTOR;
+            case GESTOR_PROJETOS -> PapelEmpresa.GESTOR;
             case COORDENADOR -> PapelEmpresa.COORDENADOR;
-            case FUNCIONARIO -> PapelEmpresa.FUNCIONARIO;
+            case COLABORADOR -> PapelEmpresa.FUNCIONARIO;
         };
     }
 }
