@@ -1,0 +1,12 @@
+[Unit]
+Description=FlowOps web ingress only (TCP 80 and 443)
+After=netfilter-persistent.service network-pre.target
+Before=nginx.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/flowops-web-firewall
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

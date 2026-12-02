@@ -7,10 +7,32 @@ O limite total do servico e 640 MB; o desempenho precisa ser medido na VM.
 
 O frontend usa /api relativo e dispensa um servidor Node em producao.
 O Nginx inicial escuta somente em 127.0.0.1:8081. Para acesso de teste:
-ssh -i C:\Users\djraf\.ssh\flowops-oracle-20261201.key -L 4200:127.0.0.1:8081 ubuntu@IP_DA_VM
-Abrir http://localhost:4200. O trafego ate a VM fica protegido pelo tunel SSH.
-Antes de publicar para outros usuarios, configurar dominio, HTTPS e regras 80/443.
+ssh -i CAMINHO_DA_CHAVE_PRIVADA -L 14200:127.0.0.1:8081 ubuntu@IP_DA_VM
+Abrir http://localhost:14200. O trafego ate a VM fica protegido pelo tunel SSH.
+Endereco publicado em 02/12/2026: https://167.234.254.225/login
+HTTPS direto no IP com certificado Let's Encrypt e renovacao automatica.
+O timer flowops-certbot-renew verifica a renovacao quatro vezes ao dia.
+O deploy hook valida e recarrega o Nginx depois da renovacao.
+HTTP redireciona para HTTPS, exceto o desafio ACME.
+Portas web 80/443 liberadas na VCN Oracle e no firewall da VM.
 PostgreSQL e a API nao devem ter portas publicas abertas.
 
-Provisionamento e publicacao dependem da criacao da VM e da verificacao SSH.
-Nenhuma VM foi provisionada por estes arquivos locais.
+VM existente: Ubuntu 24.04 x86_64, 1 GB de RAM, 2 GB de swap.
+Frontend, Java e PostgreSQL iniciam automaticamente com o sistema.
+Banco de producao novo; dados do ambiente local nao foram importados.
+Credenciais administrativas ficam fora do Git, em arquivos protegidos.
+No computador: arquivo local de acesso protegido, fora dos repositorios.
+Na VM: /etc/flowops/initial-admin.txt (root, modo 600).
+Bootstrap do administrador desativado apos a criacao inicial.
+Documentacao Swagger desativada em producao.
+Email/SMTP nao configurado: FLOWOPS_MAIL_ENABLED=false.
+
+Validacao por HTTPS: login 200, consultas protegidas 200, acesso anonimo 401,
+entrada invalida 400, rota Angular /dashboard 200, 24 leituras concorrentes OK.
+Teste de leituras nao representa uma medicao de capacidade de producao.
+Nao executar builds Maven ou Angular na VM Micro: compilar no computador.
+
+Publicacao em outra VM: revisar IP nos dois arquivos nginx-public e no
+publish_https.sh. Configurar ingresso TCP 80/443 na VCN. Executar a fase http,
+confirmar o acesso externo, depois certificate. Nao sobrescrever o ambiente
+de uma instalacao existente ou gerar novas credenciais em cada deploy.

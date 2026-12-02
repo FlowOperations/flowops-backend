@@ -1,0 +1,10 @@
+[Unit]
+Description=Check FlowOps certificate renewal four times a day
+
+[Timer]
+OnCalendar=*-*-* 00,06,12,18:15:00
+RandomizedDelaySec=10m
+Persistent=true
+
+[Install]
+WantedBy=timers.target
