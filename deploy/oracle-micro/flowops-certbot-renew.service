@@ -1,0 +1,8 @@
+[Unit]
+Description=Renew FlowOps short-lived HTTPS certificate
+After=network-online.target nginx.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/certbot/bin/certbot renew --quiet
